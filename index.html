@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERINA JULIA — PHOTOGRAPHER DUBAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --black: #0a0a0a; --white: #f8f7f3; --gray: #888; --line: 1px solid #0a0a0a; }
+    body { background: var(--white); color: var(--black); font-family: 'Barlow Condensed', sans-serif; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white); border-bottom: var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 50px;
+    }
+    nav .logo { font-family: 'Anton', sans-serif; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav ul { display: flex; gap: 40px; list-style: none; }
+    nav ul a { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--black); text-decoration: none; transition: opacity 0.2s; }
+    nav ul a:hover { opacity: 0.4; }
+    nav .book-btn { border: var(--line); padding: 6px 18px; }
+    nav .book-btn:hover { background: var(--black); color: var(--white); opacity: 1; }
+
+    .hero { margin-top: 50px; border-bottom: var(--line); }
+    .info-bar {
+      display: grid; grid-template-columns: 220px 1fr auto;
+      border-bottom: var(--line); padding: 18px 40px; gap: 40px; align-items: start;
+    }
+    .info-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 5px; }
+    .info-value { font-size: 0.8rem; letter-spacing: 0.04em; line-height: 1.7; }
+    .info-bar-right { text-align: right; }
+
+    .hero-title { padding: 14px 40px 6px; border-bottom: var(--line); }
+    .hero-title h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(58px, 10.5vw, 133px);
+      line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase;
+    }
+    .hero-bottom { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; }
+    .hero-bottom .sub { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
+    .hero-bottom .cta {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--black); text-decoration: none; border: var(--line); padding: 8px 22px; transition: all 0.2s;
+    }
+    .hero-bottom .cta:hover { background: var(--black); color: var(--white); }
+
+    .section-header {
+      padding: 18px 40px; border-bottom: var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .section-header span { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); }
+
+    .works-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(28px, 5vw, 68px);
+      line-height: 0.9; text-transform: uppercase; padding: 14px 40px; border-bottom: var(--line);
+    }
+    .section-big-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(70px, 13vw, 170px);
+      line-height: 0.86; text-transform: uppercase; padding: 18px 40px; border-bottom: var(--line);
+    }
+
+    /* GALLERY */
+    .gallery-section { border-bottom: var(--line); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .gallery-grid .gp {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-grid .gp:hover img { transform: scale(1.04); }
+
+    /* PRICE */
+    .price-section { border-bottom: var(--line); }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .price-card { padding: 50px 40px 140px; border-right: var(--line); position: relative; transition: background 0.3s; }
+    .price-card:last-child { border-right: none; }
+    .price-card:hover { background: #f0efe9; }
+    .pkg-num { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 28px; }
+    .pkg-name { font-family: 'Anton', sans-serif; font-size: 2.8rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 22px; }
+    .pkg-divider { width: 100%; height: 1px; background: var(--black); margin-bottom: 24px; }
+    .pkg-details { font-size: 0.88rem; letter-spacing: 0.02em; line-height: 2.1; font-weight: 300; }
+    .pkg-details .item { display: flex; gap: 10px; }
+    .pkg-details .item::before { content: "—"; color: var(--gray); flex-shrink: 0; }
+    .pkg-price { position: absolute; bottom: 46px; left: 40px; right: 40px; }
+    .pkg-usd { font-family: 'Anton', sans-serif; font-size: 3.2rem; line-height: 1; display: block; }
+    .pkg-aed { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--gray); margin-top: 5px; display: block; }
+    .extras-row { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--line); }
+    .extra-cell { padding: 28px 40px; border-right: var(--line); }
+    .extra-cell:last-child { border-right: none; }
+    .extra-label { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 7px; }
+    .extra-value { font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; }
+
+    /* CONTACT */
+    .contact-section { border-bottom: var(--line); }
+    .contact-links { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .contact-link {
+      padding: 22px 28px; border-right: var(--line); text-decoration: none; color: var(--black);
+      display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+      min-height: 68px; transition: all 0.22s;
+    }
+    .contact-link:last-child { border-right: none; }
+    .contact-link:hover { background: var(--black); color: var(--white); }
+    .cl-left { display: flex; flex-direction: column; gap: 2px; }
+    .cl-type { font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.45; }
+    .cl-handle { font-family: 'Anton', sans-serif; font-size: 1.1rem; letter-spacing: 0.02em; text-transform: uppercase; }
+    .cl-arrow { font-size: 1.1rem; line-height: 1; }
+
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 40px; font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gray);
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 800px) {
+      nav { padding: 0 20px; }
+      nav ul { gap: 16px; }
+      .info-bar { grid-template-columns: 1fr 1fr; padding: 14px 20px; gap: 20px; }
+      .info-bar-right { display: none; }
+      .hero-title { padding: 10px 20px 5px; }
+      .hero-bottom { padding: 12px 20px; }
+      .section-header { padding: 14px 20px; }
+      .works-title { padding: 10px 20px; }
+      .section-big-title { padding: 14px 20px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-grid { grid-template-columns: 1fr; }
+      .price-card { border-right: none; border-bottom: var(--line); }
+      .price-card:last-child { border-bottom: none; }
+      .extras-row { grid-template-columns: 1fr; }
+      .extra-cell { border-right: none; border-bottom: var(--line); padding: 20px; }
+      .extra-cell:last-child { border-bottom: none; }
+      .contact-links { grid-template-columns: 1fr; }
+      .contact-link { border-right: none; border-bottom: var(--line); }
+      .contact-link:last-child { border-bottom: none; }
+      footer { padding: 14px 20px; flex-direction: column; gap: 6px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Erina Julia</div>
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#price">Price</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/971523524432" target="_blank" class="book-btn">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="info-bar">
+      <div>
+        <div class="info-label">Contact</div>
+        <div class="info-value">+971 52 352 4432<br>@erinajulia</div>
+      </div>
+      <div>
+        <div class="info-label">Location</div>
+        <div class="info-value">Dubai, UAE</div>
+      </div>
+      <div class="info-bar-right">
+        <div class="info-label">Services</div>
+        <div class="info-value">Women's Photography<br>Men's Photography<br>Restaurants &amp; Events</div>
+      </div>
+    </div>
+    <div class="hero-title"><h1>Erina<br>Julia</h1></div>
+    <div class="hero-bottom">
+      <span class="sub">Dubai Based Photographer &nbsp;·&nbsp; 2025</span>
+      <a href="https://wa.me/971523524432" target="_blank" class="cta">Book a Session →</a>
+    </div>
+  </section>
+
+  <section class="gallery-section reveal" id="works">
+    <div class="section-header">
+      <span>01 — Portfolio</span>
+      <span>Dubai, UAE</span>
+    </div>
+    <div class="works-title">Works</div>
+    <div class="gallery-grid">
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/8aff-Ul3LsiY74l7xol7xAP69h_Vre9_/F3oes3A2zyfb-Y1XLBccEYSFM1mdurjb/Yyp4eB7MJyCg6bMR5Ut8_A.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/Q_MfRM_qJOtXaH_WqEpZOT5KThz1Trlm/BKzMNIOlEaDL_5ubRJjiSxprJAcGGKjY/dDj358fAwN_QW57htqW0JA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/-mQsrq6K98INC5iS3uL4qgrq4k2QIcwc/0wmgeFyYXW0lQnwEbEqshPxFNeZpL2V-/EauyO6x8xfo80rCJUgErFw.png" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/lBaWkFKZT7nQw7Osxreo8tz15bgk4W1w/3IwOtEPbzzkKMVBT0WfkF90h1QrheyN-/YRateqsvqpffJZ_mHZaOkw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/eta7T1DDsd_rSIYmEk9jCQOipBaKvFr9/5CxEFIgR5Hi_Rk8-tgWdkTRexYjhGL7M/lYCiyNLY_-6kvptc448QUg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ubCk_mLjtFyG8DmUypu8CjU-OO7UvssY/bMPEs0S5uV5ZJ2XREtxpjxZaXyMoUG6G/28FsiDJs-Uk4pE7eldhqhA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/wsMcD6WjQZ8ewcnzhrskSCEXX8RUkqLx/TmBXunml9un4xlxVicvf_XEqHuPWfTew/hpUsvqtLWibLZGvkzHHt2g.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/9Hlyus25DJOYgVDpk-kz0H91VdsrqQOe/Z0nFY-GSBObOYcvnrpAguFYoDCbnDhOi/EMq42VgzXexs9qcM2CuyHw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/l7cluzky0H_9MmWfY4fGQKwKVQwA6slt/F8nFaQLZmC6Rhx92Z6UOim2QVdHpoTtY/TakCvog-o_6_F83w9EUcpw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/EDMJ3RmQ5poWkbE6uewoieWSEHLqWAj7/840ui_V0dSm74nxrQJ1PKvNH6u55vMpy/nx_AHVept-FofBmSjQ2oCw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/OlEuuJA93OOMIXKEw_1lRQu11PeO8n8X/y4Si36787BO36_XVznOmgIE-eXQpCzfJ/e3Bwrdo4XJBUDZIrmTMB0w.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ClMMrhzu3hK0L2dr3gzSfeOm-WYVj5X8/Hbwd7Llon4_N_tn-3pYtKlDsK0kZyr2P/Z_MEAAL2XOxy-0B3E84Vlw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/qJAd1iirfQL60UJqDtCy35mI8PIPmS4_/ggeD83yeqYhLQtH-zO3NfpmJHkUsNLwk/lNxjE3Lhaht-qbXK80Z1AQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/jwWG6dyRzf9x_UyYR4BFRzOuzAz92HGn/M6vkW5_q54D2OVWjF6LAVeur7b1Up9CR/oYLYtY9BHnoPULXWxH4unQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/UjTmkrajX5I40K3XPr0136pwLp4aaYwI/OV3gyRSWxcaGCC5LjzJ3r7_UOU7r0nNV/jW2VwtRwdsoo8jnLWG8bmA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/zoLipSlyZ-z0fKErKfG6ZPtzpdEYyoOs/0dfunI7vZfQvgpqQFy_8B_KfKgHybVHE/bX6DK9bqaA_as-RQ7dXpxw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/2DjqlzWs6JR3koPjGqqoTP_zysNMiUvQ/q8Xr37NpFqSsfq3y5uFrAzsrAGy-GIUp/BHcdMhuO-M0EgMkCvsItow.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/auxTqjoxdOMjvRneHohlRYlatfEJOzId/9igRSksaYAr4SbWsrBdi_Z0CaggHf3GK/lTNEqTYW64Y4oBpRi54Nog.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/Pjh0Xr77IdrWrtCB4xNNRcibMAj6FsB4/UW3Wz36kDH34Vru-XtOZ9g0w2gltXybF/FLw8E_dNEekaCKuoJBZLmg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/JFOQnRlWyUXVYgDn4jSjqwWnNsoW4sjN/TkFIQEzvtj5uLzs9ffbeocLrISomp3VD/gGAZf9mXPm1DX3yxdPnHtQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/n4kjYP5o8yeLfR5L1pc6gAWzxVe1hgQj/0ZokUdldynLKP6aZh4fmYvsqHDEhZniw/Y42zw1AgowT6zD6o7oGqHg.jpeg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/zHRTgTywB6EpAbGE9-mr1SsD9wFqzbky/fjY-ljVb08rhVjN1yCCgz71YcMa7H_Zo/Ai-BVINXNzwoGW2Vh-UoHQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/_wb2QmZGDzCkUlmQ1nRFHyditjktGeK0/_zNYqWYT1rKiEOFZgokJVjcD6f-0hRft/YKHXa2Fb8QssGyfAeZh2MA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/SZU77R3x7baOyjhFxDQCUYVfhCTVER-v/bj9og9fpOURo1bj0QWv_c--BBiUf-g3a/01YE2I8g7SSsa74wlhEMqg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/3S_RpwBXg0e1p8d6AGZDAJGbnAeh4isP/weaEvrhHb-eD1pGdTBybGdaOF1ZGX8UO/bvmdZahDWU3FT4oy9fKlvg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/a4811FaIoxm44ZnnzRvW_S8Nl-PEGGhY/du56krPVa1kRXKcBwDKB-WQxi7Ok3MUh/L7xFod8zlhOypu2FNOiZvg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/B1kUhn3UGWMS905C2j5XPIscttxUn40m/on5e-6d2gz2urB6OPkirYKdjs_KUeyN9/uHheD91Lm4FrlUIVK2oF4A.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/OYax5CNwuudLtID9rSHxBog3IWcxR4rk/KcB4zvFcOgHhVYDMpWM_DyDrYhkUHkG0/xFTPlzQlJVDFqRZv-QWa6Q.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/myThsphsvHryEw14XAVa5OgsGC1W3rWX/Dh0hf-yt_YmPWnas19EPS5Jhkt76KEtT/JZgW1O6KAaRoZ1TsFurpug.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/_-y94sxAH5vOfd1vctWWLfJtUaH8hyfd/uwLpVAtbd_cmbBVeQt_0AxecXACPsd5u/2xT7vwr3GJSwdgKaeRM_mQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/1B3tgODqOn6ge_qoVf3XZBaHlAkDMq2i/pAOS5-NrfC160reQgRhlGokMTGh6ij0N/EMkwxstm-r520VtdUMiR3g.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/GkcvgGN7QYiOtja8lExIk5Zk2-OTO2FS/nvYriewezzTW4kVehm3uLxsUv5u58cOk/VCcN8T_zHjsyNesxPJW4DQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/db8185Tyo3bUjghS_vhGuvqozIYuCyCK/EN3DpDsWGI-KOUQbAok1DxTyeSJVvAY-/YPx2aP6DsuEf2FTylkuy5w.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/jBYbo2bxwFXkNZP5ncxW6D-8jfdh9nr4/nTXNKR_LAKy3wp22ZXTlTFeJY9rDq5V5/CPKP-vCnOeWo1oQ5iRA7GA.jpeg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/8Q1V2j_Lt2N2do3kRIYEa2LGsPogQtAa/GlGFRWDTeeO5bYYV42dWLaqV6yzJ-aUL/D3CaJipZREoYMzDZLRVQKQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/ej0OFCmCzQdx4JdrBXtD2PcB0h4Kex-5/wJl-QxVAi0N97Nlhy3lZ9ig4QM7U_8QG/liaMgMvf41fAKvKmytgZqg.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/o9Fb1WvEs2A-cf-Xa-axtDs4Mcu7gg9G/HoKVBn9GFV0xxWVaIonUfMAbA9QaXQGI/TNsLLWjw1fpaXEfHwEshUA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/kQtrB8F9FPi3ejAzKz0KtwxJ2HoDDeXm/j-c8zbW3ytl7yLiWHvUH5pqi99hkPjK5/kIewCIXbG9JbT7pIFU4koQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/a4811FaIoxm44ZnnzRvW_SzTiY1O-s1t/0fjDK9yLk5jF5R6jg1gNy9TOecbFkp5M/shSjw2Agvjpe2HRX9XtQrw.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/i9sielVCH1yZ8czJnUvxCfpidUYctU5t/egGAzoBV-P813xF71d85K-6PW-Wy8CLH/j47vnN0vT343aCdyG38D7w.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/_tzrsZ3Ydq9GFKZY0pAFB2MS36PDfQ8w/6cKYOA6LCczERyR4IvLhJEzLxHjQXFF0/l8t_YVK3FEw7dx_H6c-FcQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/Q_MfRM_qJOtXaH_WqEpZOa2c1OG3NqV4/9ErLK7QWwz9y88y5Q6Fdo5I652WUM_kW/NlLvQkdd9Ch_HhKfwkwRIQ.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/_WB3ke7yLvuqvu_qZ5tfZDJEeclFSvXY/Dh6yjAsipqSOyYRVHVVgoHga3ljCmPXH/qJ2qq6eQH8tvKAwnqSs2wA.jpg" alt="" loading="lazy"></div>
+      <div class="gp"><img src="https://i.wfolio.com/x/zfNWg0RActCaYvCdP8NS6h3QcKqIOO7I/oVCmpsR2A0_zCBuWQbm7dJYwNQ6ysoqE/7hrFl0yvOzNdMCp2Cbw4q5JCMyYejy98/wMiwh4IV5Di9PTvkQlmWWhfH2lnc84Sb/u3z-qQQCwYzm1bjMll6vrw.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="price-section reveal" id="price">
+    <div class="section-header">
+      <span>02 — Price List</span>
+      <span>Dubai, UAE · 2025</span>
+    </div>
+    <div class="section-big-title">Price</div>
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="pkg-num">Package 01</span>
+        <div class="pkg-name">Minimal</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-details">
+          <div class="item">1 hour photoshoot</div>
+          <div class="item">8 photos</div>
+          <div class="item">Color &amp; black/white</div>
+          <div class="item">Ready in 8 days</div>
+        </div>
+        <div class="pkg-price">
+          <span class="pkg-usd">$450</span>
+          <span class="pkg-aed">1,600 AED</span>
+        </div>
+      </div>
+      <div class="price-card">
+        <span class="pkg-num">Package 02</span>
+        <div class="pkg-name">Basic</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-details">
+          <div class="item">1–2 hours photoshoot</div>
+          <div class="item">12 photos</div>
+          <div class="item">Color &amp; black/white</div>
+          <div class="item">All lucky original photos</div>
+          <div class="item">Ready in 8 days</div>
+        </div>
+        <div class="pkg-price">
+          <span class="pkg-usd">$600</span>
+          <span class="pkg-aed">2,200 AED</span>
+        </div>
+      </div>
+      <div class="price-card">
+        <span class="pkg-num">Package 03</span>
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-details">
+          <div class="item">2–3 hours photoshoot</div>
+          <div class="item">18 photos</div>
+          <div class="item">Color &amp; black/white</div>
+          <div class="item">All lucky original photos</div>
+          <div class="item">Video backstage 10–15 sec</div>
+          <div class="item">Ready in 8 days</div>
+        </div>
+        <div class="pkg-price">
+          <span class="pkg-usd">$750</span>
+          <span class="pkg-aed">2,800 AED</span>
+        </div>
+      </div>
+    </div>
+    <div class="extras-row">
+      <div class="extra-cell">
+        <span class="extra-label">Express Service</span>
+        <div class="extra-value">Ready in 1 day — $100 / 300 AED</div>
+      </div>
+      <div class="extra-cell">
+        <span class="extra-label">Video Only (15 sec)</span>
+        <div class="extra-value">$300 / 1,200 AED</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section reveal" id="contact">
+    <div class="section-header">
+      <span>03 — Book Now</span>
+      <span>Available in Dubai</span>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/erinajulia/" target="_blank" class="contact-link">
+        <div class="cl-left"><span class="cl-type">Instagram</span><span class="cl-handle">@erinajulia</span></div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://wa.me/971523524432" target="_blank" class="contact-link">
+        <div class="cl-left"><span class="cl-type">WhatsApp</span><span class="cl-handle">+971 52 352 4432</span></div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://t.me/erinajulia" target="_blank" class="contact-link">
+        <div class="cl-left"><span class="cl-type">Telegram</span><span class="cl-handle">@erinajulia</span></div>
+        <span class="cl-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Erina Julia — Dubai Photographer</span>
+    <span>Women's Photography · Men · Events</span>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+</body>
+</html>
